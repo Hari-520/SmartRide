@@ -1,0 +1,190 @@
+<!-- <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartRide Conductor Scanner</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  </head>
+  <body>
+    <main class="container">
+      <h1>SmartRide</h1>
+      <p class="subtitle">Conductor QR Verification &amp; Demo Ticket Issuer</p>
+
+      <section class="card">
+        <h2>1. Issue Sample Printed Ticket</h2>
+        <div class="row">
+          <select id="sourceStop"></select>
+          <select id="destStop"></select>
+          <button id="issueBtn" type="button">Generate Ticket</button>
+        </div>
+        <div id="issuedBox" class="ticket-box hidden"></div>
+      </section>
+
+      <section class="card">
+        <h2>2. Scan QR or Enter Ticket ID</h2>
+        <div id="reader"></div>
+        <div class="row">
+          <input id="ticketInput" type="text" placeholder="SR-XXXXXXXX" />
+          <button id="verifyBtn" type="button">Verify</button>
+        </div>
+        <p id="gpsStatus" class="muted">GPS: waiting...</p>
+      </section>
+
+      <section id="alertBanner" class="alert neutral">
+        Ready to scan.
+      </section>
+
+      <section class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+          <h2 style="margin: 0;">3. Scan History (Latest 100)</h2>
+          <button id="clearDbBtn" type="button">Clear Demo DB</button>
+        </div>
+        <div
+          id="scanHistory"
+          style="margin-top: 10px; max-height: 260px; overflow-y: auto; border: 1px solid #333; border-radius: 8px; padding: 8px; font-size: 13px;"
+        >
+          <div style="opacity: 0.7;">No scans yet.</div>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html> -->
+
+
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartRide</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  </head>
+  <body>
+    <main class="container">
+      <!-- 1. Role Login Screen -->
+      <section id="loginView" class="card role-card">
+        <p class="eyebrow">SMARTRIDE TRANSIT SYSTEM</p>
+        <h1>Select Your Role</h1>
+        <p class="subtitle">Choose how you want to use this device before continuing.</p>
+        <div class="role-grid">
+          <button id="chooseConductorBtn" type="button" class="role-btn">
+            <span class="role-title">Conductor</span>
+            <span class="role-desc">Generate QR tickets &amp; print paper slips</span>
+          </button>
+          <button id="chooseTcBtn" type="button" class="role-btn">
+            <span class="role-title">Ticket Checker (TC)</span>
+            <span class="role-desc">Scan QR codes &amp; open Green/Red result page</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Conductor View -->
+      <section id="conductorView" class="hidden">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">CONDUCTOR PORTAL</p>
+            <h1>Issue Printed Ticket</h1>
+          </div>
+          <button type="button" class="secondary-btn switch-role-btn">Switch Role</button>
+        </header>
+
+        <section class="card">
+          <div class="row">
+            <select id="sourceStop" aria-label="Source Stop"></select>
+            <select id="destStop" aria-label="Destination Stop"></select>
+            <button id="issueBtn" type="button" class="primary-btn">Generate Ticket</button>
+          </div>
+
+          <div id="issuedBox" class="ticket-box hidden">
+            <div id="printTicketSheet" class="print-sheet">
+              <div class="ticket-header">
+                <strong>SMARTRIDE BUS TICKET</strong>
+                <span id="issuedId" class="ticket-id"></span>
+              </div>
+              <div id="issuedRoute" class="ticket-route"></div>
+              <div id="qrCanvas" class="qr-wrap"></div>
+              <div id="issuedMeta" class="ticket-meta"></div>
+            </div>
+            <div class="ticket-actions no-print">
+              <button id="printBtn" type="button" class="primary-btn">Print Ticket</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="conductorAlert" class="alert neutral no-print">Ready to issue a ticket.</section>
+      </section>
+
+      <!-- 3. TC Scanner View -->
+      <section id="tcView" class="hidden">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">TICKET CHECKER (TC)</p>
+            <h1>QR Verification Scanner</h1>
+          </div>
+          <button type="button" class="secondary-btn switch-role-btn">Switch Role</button>
+        </header>
+
+        <section class="card">
+          <div id="reader" class="reader-box"></div>
+          <div class="scanner-controls">
+            <button id="startScanBtn" type="button" class="primary-btn">Start Camera</button>
+            <button id="stopScanBtn" type="button" class="secondary-btn">Stop Camera</button>
+          </div>
+
+          <div class="row">
+            <input id="ticketInput" type="text" placeholder="SR-XXXXXXXX" />
+            <button id="verifyBtn" type="button" class="primary-btn">Verify</button>
+          </div>
+          <p id="gpsStatus" class="muted">GPS: waiting...</p>
+        </section>
+
+        <section class="card">
+          <div class="history-head">
+            <h2>Scan History (Latest 100)</h2>
+            <button id="clearDbBtn" type="button" class="secondary-btn">Clear Demo DB</button>
+          </div>
+          <div class="history-grid history-header">
+            <span>Status</span>
+            <span>Ticket ID</span>
+            <span>Reason</span>
+            <span>Time</span>
+          </div>
+          <div id="scanHistory" class="history-list">
+            <div class="history-empty">No scans yet.</div>
+          </div>
+        </section>
+      </section>
+
+      <!-- 4. Dedicated Result Screen (Green / Red Alert Page) -->
+      <section id="resultView" class="hidden">
+        <div id="resultCard" class="result-card neutral">
+          <div id="resultSign" class="result-sign" aria-label="Verification status">&#10003;</div>
+
+          <div id="resultDetails" class="result-details hidden">
+            <div><span>Ticket ID</span><strong id="resultTicketId">-</strong></div>
+            <div><span>Reason</span><strong id="resultReason">-</strong></div>
+            <div><span>GPS</span><strong id="resultGps">-</strong></div>
+            <div><span>Time</span><strong id="resultTime">-</strong></div>
+            <p id="resultMessage" class="result-message"></p>
+          </div>
+
+          <div class="result-actions">
+            <button id="scanNextBtn" type="button" class="scan-next-btn">Scan Next Ticket</button>
+            <button id="toggleDetailsBtn" type="button" class="details-btn" aria-expanded="false">
+              Show Details
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

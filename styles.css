@@ -1,0 +1,367 @@
+:root {
+  --bg: #0b1020;
+  --card: #131b31;
+  --border: #273454;
+  --text: #eef2ff;
+  --muted: #9fb0d6;
+  --primary: #2563eb;
+  --green: #15803d;
+  --red: #b91c1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+h1,
+h2 {
+  margin: 0 0 8px;
+}
+
+.subtitle,
+.muted {
+  color: var(--muted);
+  margin: 0;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.role-card {
+  margin-top: 48px;
+  text-align: center;
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.role-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #1a2542;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.role-btn:hover {
+  border-color: #60a5fa;
+}
+
+.role-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.role-desc {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.row,
+.scanner-controls,
+.ticket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+select,
+input {
+  flex: 1 1 180px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #0d1426;
+  color: var(--text);
+  font-size: 15px;
+}
+
+button {
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: var(--primary);
+  color: #fff;
+}
+
+.secondary-btn {
+  background: #223052;
+  color: var(--text);
+}
+
+.ticket-box {
+  margin-top: 18px;
+}
+
+.print-sheet {
+  background: #ffffff;
+  color: #111827;
+  border-radius: 12px;
+  padding: 18px;
+  max-width: 340px;
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px dashed #9ca3af;
+  padding-bottom: 8px;
+}
+
+.ticket-route {
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+.qr-wrap {
+  margin: 14px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.ticket-meta {
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.reader-box {
+  width: 100%;
+  min-height: 240px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #090d1a;
+}
+
+.alert {
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.alert.neutral,
+.result-card.neutral {
+  background: #1e293b;
+  color: #fff;
+}
+
+.alert.green,
+.result-card.green {
+  background: var(--green);
+  color: #fff;
+}
+
+.alert.red,
+.result-card.red {
+  background: var(--red);
+  color: #fff;
+}
+
+.history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.history-grid {
+  display: grid;
+  grid-template-columns: 90px 1.2fr 1.4fr 96px;
+  gap: 10px;
+  align-items: center;
+}
+
+.history-header {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 0 8px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 280px;
+  overflow-y: auto;
+  margin-top: 8px;
+}
+
+.history-row {
+  padding: 8px;
+  border-radius: 8px;
+  background: #0d1426;
+  font-size: 13px;
+}
+
+.status-green {
+  color: #4ade80;
+  font-weight: 700;
+}
+
+.status-red {
+  color: #f87171;
+  font-weight: 700;
+}
+
+.history-empty {
+  opacity: 0.7;
+  padding: 10px 8px;
+}
+
+/* Dedicated Result Screen */
+.result-card {
+  margin-top: 32px;
+  min-height: 360px;
+  padding: 36px 24px;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.result-sign {
+  font-size: 132px;
+  line-height: 1;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.result-details {
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(140px, 1fr));
+  gap: 10px 14px;
+  background: rgba(0, 0, 0, 0.22);
+  padding: 16px;
+  border-radius: 14px;
+  text-align: left;
+}
+
+.result-details span {
+  display: block;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.result-message {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+.result-actions {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scan-next-btn {
+  width: 100%;
+  padding: 16px 24px;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #0b1020;
+}
+
+.details-btn {
+  width: 100%;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .no-print,
+  #loginView,
+  #tcView,
+  #resultView,
+  .topbar {
+    display: none !important;
+  }
+
+  .container,
+  .card,
+  .ticket-box {
+    border: none;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+  }
+
+  .print-sheet {
+    margin: 0 auto;
+    border: 1px solid #000;
+  }
+}
