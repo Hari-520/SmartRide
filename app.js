@@ -1,4 +1,4 @@
-const API = "http://127.0.0.1:8000";
+const API = "https://smartride-3tv6.onrender.com";
 const HISTORY_KEY = "smartride_scan_history";
 const MAX_HISTORY = 100;
 
